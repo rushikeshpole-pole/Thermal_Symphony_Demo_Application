@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/uploads/*
+!data/uploads/.gitkeep
+vendor/dji/
+tmp/
+

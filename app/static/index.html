@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DJI Thermal Symphony Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="panel">
+        <h1>DJI Thermal Demo</h1>
+        <p class="lede">Radiometric JPEG analysis with real DJI Thermal SDK extraction.</p>
+        <form id="upload-form">
+          <label class="upload-label" for="file-input">Choose thermal JPEG</label>
+          <input id="file-input" name="file" type="file" accept=".jpg,.jpeg" />
+          <button type="submit">Analyze image</button>
+        </form>
+        <div id="status" class="status">No image loaded.</div>
+        <section>
+          <h2>Metadata</h2>
+          <dl id="metadata-list" class="meta-list"></dl>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <div class="toolbar">
+          <button id="mode-point" class="active" type="button">Point</button>
+          <button id="mode-polygon" type="button">Polygon</button>
+          <button id="finish-polygon" type="button">Finish Polygon</button>
+          <button id="clear-overlay" type="button">Clear</button>
+        </div>
+        <div id="viewer" class="viewer">
+          <img id="thermal-image" alt="Uploaded thermal" hidden />
+          <svg id="overlay" hidden></svg>
+        </div>
+      </main>
+
+      <aside class="panel">
+        <h2>Analysis</h2>
+        <div id="point-readout" class="card">Click a point to inspect temperature.</div>
+        <div id="polygon-readout" class="card">Draw a polygon to measure min, max, and mean.</div>
+        <div id="summary-readout" class="card">No thermal raster loaded.</div>
+      </aside>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
+
